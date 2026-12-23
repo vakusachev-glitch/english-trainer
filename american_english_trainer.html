@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>American English: 30-Minute Daily Trainer</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container {
+            background: var(--card);
+            width: 100%;
+            max-width: 680px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            font-size: 1.05rem;
+        }
+        .screen {
+            padding: 30px 25px;
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        .welcome-box {
+            text-align: center;
+            padding: 20px 0;
+        }
+        .welcome-box h2 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .welcome-box p {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1rem;
+        }
+        .stage-list {
+            text-align: left;
+            background: var(--bg);
+            padding: 18px 22px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+        }
+        .stage-list li {
+            margin-bottom: 10px;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+        .stage-list li:last-child {
+            margin-bottom: 0;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 26px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: rgba(37, 99, 235, 0.08);
+        }
+        .btn-small {
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: var(--bg);
+            border-radius: 10px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+        .tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .en-phrase {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+        .pronunciation {
+            font-size: 0.95rem;
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .ru-translation {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+        .tip-box {
+            background: #fef9c3;
+            border-left: 4px solid #eab308;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #713f12;
+            margin-bottom: 18px;
+        }
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .word-bank, .answer-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            min-height: 54px;
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+        .answer-box {
+            background: var(--bg);
+            border: 2px dashed #cbd5e1;
+        }
+        .word-chip {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+        .word-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .dialogue-bubble {
+            padding: 14px 18px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            max-width: 88%;
+            line-height: 1.5;
+        }
+        .bubble-native {
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+        .bubble-user {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            margin-left: auto;
+        }
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.98rem;
+            transition: all 0.15s;
+        }
+        .option-btn:hover {
+            border-color: var(--primary);
+            background: #f8fafc;
+        }
+        .feedback {
+            font-weight: 600;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        .feedback.ok { color: var(--success); }
+        .feedback.err { color: var(--danger); }
+        .notice-banner {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header">
+        <h1>🇺🇸 American English: Travel & Chat</h1>
+        <div class="timer-badge" id="timerDisplay">30:00</div>
+    </div>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+    <div id="homeScreen" class="screen active">
+        <div id="sessionCompleteBanner" class="notice-banner">
+            🎉 Отличная работа! 30 минут вышли, и приложение автоматически вернулось на главный экран.
+        </div>
+        <div class="welcome-box">
+            <h2>Говори как американец за 30 минут в день</h2>
+            <p>Никакой скучной грамматики. Только живые фразы для путешествий, кафе, аэропорта и легкого общения с носителями в США.</p>
+            <ul class="stage-list">
+                <li><strong>1. Живые фразы (10 мин):</strong> Слушай американское произношение и повторяй вслух.</li>
+                <li><strong>2. Конструктор речи (10 мин):</strong> Собирай фразы интуитивно, как конструктор.</li>
+                <li><strong>3. Симулятор диалога (10 мин):</strong> Общайся в реальных ситуациях без страха.</li>
+            </ul>
+            <button class="btn" onclick="startSession()">🚀 Начать 30-минутную тренировку</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН ТРЕНИРОВКИ -->
+    <div id="trainingScreen" class="screen">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab(0)">1. Фразы и звук</button>
+            <button class="tab-btn" onclick="switchTab(1)">2. Конструктор</button>
+            <button class="tab-btn" onclick="switchTab(2)">3. Диалоги</button>
+        </div>
+
+        <!-- ЭТАП 1: КАРТОЧКИ ФРАЗ -->
+        <div id="tab0" class="tab-content">
+            <div class="card">
+                <span class="tag" id="cardCategory">Кафе и еда</span>
+                <div class="en-phrase" id="cardEn">Can I get a coffee to go?</div>
+                <div class="pronunciation" id="cardPron">Звучит как: «Кэнай гера кофи ту гоу?»</div>
+                <div class="ru-translation" id="cardRu">Можно мне кофе с собой?</div>
+                <div class="tip-box" id="cardTip">💡 В США вместо «Take away» говорят «To go». А «get a» сливается в быстрое «гера».</div>
+                <div class="controls-row">
+                    <button class="btn btn-outline btn-small" onclick="speakCurrentCard()">🔊 Послушать (US)</button>
+                    <div>
+                        <button class="btn btn-outline btn-small" onclick="prevCard()">← Назад</button>
+                        <button class="btn btn-small" onclick="nextCard()">Дальше →</button>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; color: var(--muted); font-size: 0.9rem;">
+                Карточка <span id="cardCounter">1 из 10</span> • Повторяй каждую фразу вслух 3 раза!
+            </div>
+        </div>
+
+        <!-- ЭТАП 2: КОНСТРУКТОР -->
+        <div id="tab1" class="tab-content" style="display: none;">
+            <div class="card">
+                <span class="tag">Собери фразу без правил</span>
+                <div class="ru-translation" id="builderPrompt" style="font-weight: 700; color: var(--text);">Я собираюсь забронировать номер в отеле.</div>
+                <div class="answer-box" id="answerBox"></div>
+                <div class="word-bank" id="wordBank"></div>
+                <div class="controls-row">
+                    <button class="btn btn-small" onclick="checkBuilder()">Проверить</button>
+                    <button class="btn btn-outline btn-small" onclick="nextBuilder()">Следующая фраза →</button>
+                </div>
+                <div class="feedback" id="builderFeedback"></div>
+            </div>
+        </div>
+
+        <!-- ЭТАП 3: СИМУЛЯТОР ДИАЛОГА -->
+        <div id="tab2" class="tab-content" style="display: none;">
+            <div class="card">
+                <span class="tag" id="dialogContext">Ситуация: Знакомство в баре или парке</span>
+                <div class="dialogue-bubble bubble-native">
+                    <strong>Американец:</strong> <span id="dialogQuestion">Hey! How's it going? Where are you guys from?</span>
+                    <br><button class="btn btn-outline btn-small" style="margin-top:8px;" onclick="speakText(dialogs[dialogIdx].q)">🔊 Прослушать</button>
+                </div>
+                <div id="dialogOptions"></div>
+                <div class="feedback" id="dialogFeedback"></div>
+                <div style="margin-top: 15px; text-align: right;">
+                    <button class="btn btn-small" onclick="nextDialog()">Следующий диалог →</button>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 24px; text-align: center;">
+            <button class="btn btn-outline btn-small" onclick="endSession(false)">Завершить досрочно и выйти на главный экран</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // БАЗА ДАННЫХ ДЛЯ АМЕРИКАНСКОГО АНГЛИЙСКОГО (ПУТЕШЕСТВИЯ И ОБЩЕНИЕ)
+    const cards = [
+        {
+            cat: "Кафе и рестораны",
+            en: "Can I get an iced latte to go?",
+            pron: "Звучит как: «Кэнай геран айст латтэй ту гоу?»",
+            ru: "Можно мне айс-латте с собой?",
+            tip: "Американцы почти всегда используют «Can I get...» при заказе еды и напитков — это звучит максимально естественно."
+        },
+        {
+            cat: "Смол-ток (Общение)",
+            en: "Hey, how's it going?",
+            pron: "Звучит как: «Хэй, хаузит гоуин?»",
+            ru: "Привет, как дела?",
+            tip: "Это стандартное американское приветствие. Отвечать нужно коротко: «Pretty good, how about you?» (Неплохо, а у тебя?)."
+        },
+        {
+            cat: "Планы и действия",
+            en: "I'm gonna check out the downtown area.",
+            pron: "Звучит как: «Айм ганна чекаут зэ даунтаун эриа»",
+            ru: "Я собираюсь погулять по центру города.",
+            tip: "«Going to» в живой речи всегда превращается в «gonna» (ганна). «Check out» — классный глагол: посмотреть, заценить."
+        },
+        {
+            cat: "Отель и жилье",
+            en: "Hi, I have a reservation under Alex.",
+            pron: "Звучит как: «Хай, ай хэв э рэзэрвэйшн андер Алекс»",
+            ru: "Привет, у меня бронь на имя Алекс.",
+            tip: "Слово «under» (под) здесь означает «записано на имя». Очень полезно на стойке регистрации в США."
+        },
+        {
+            cat: "Навигация и город",
+            en: "Excuse me, how do I get to the subway?",
+            pron: "Звучит как: «Икскьюз ми, хау ду ай гет ту зэ сабвэй?»",
+            ru: "Извините, как мне добраться до метро?",
+            tip: "В США метро обычно называют «subway» (в Нью-Йорке) или «metro» (в Вашингтоне/Лос-Анджелесе)."
+        },
+        {
+            cat: "Понимание на слух",
+            en: "Sorry, could you say that again a bit slower?",
+            pron: "Звучит как: «Сорри, куджу сэй зэт эген э бит слоуэр?»",
+            ru: "Извините, не могли бы вы повторить чуть медленнее?",
+            tip: "«Could you» сливается в «куджу». Не стесняйся говорить эту фразу — американцы очень дружелюбны к туристам."
+        },
+        {
+            cat: "Оплата и счет",
+            en: "Can we get the check, please?",
+            pron: "Звучит как: «Кэн уи гет зэ чек, плиз?»",
+            ru: "Можно нам счет, пожалуйста?",
+            tip: "В США счет в ресторане называют «the check» (в Британии — «the bill»)."
+        },
+        {
+            cat: "Общение и эмоции",
+            en: "That sounds awesome! I'm in.",
+            pron: "Звучит как: «Зэт саундз осом! Айм ин»",
+            ru: "Звучит круто! Я в деле.",
+            tip: "«Awesome» — любимое слово американцев для всего хорошего. «I'm in» — короткий способ согласиться на предложение."
+        },
+        {
+            cat: "Аэропорт и такси",
+            en: "Where can I catch an Uber?",
+            pron: "Звучит как: «Уэр кэнай кэтч эн Убер?»",
+            ru: "Где я могу поймать / сесть в Убер?",
+            tip: "В крупных аэропортах США для такси есть специальные зоны — «Rideshare pickup»."
+        },
+        {
+            cat: "Прощание",
+            en: "It was great talking to you. Have a good one!",
+            pron: "Звучит как: «Ит уоз грэйт токин ту ю. Хэв э гуд уан!»",
+            ru: "Было здорово поболтать. Хорошего дня!",
+            tip: "«Have a good one!» — универсальное американское прощание на любое время суток."
+        }
+    ];
+
+    const builders = [
+        {
+            ru: "Я собираюсь взять такси до аэропорта.",
+            words: ["I'm", "gonna", "grab", "a", "cab", "to", "the", "airport"],
+            hint: "В США «grab a cab» означает «поймать такси»."
+        },
+        {
+            ru: "Не могли бы вы подсказать, где находится туалет?",
+            words: ["Could", "you", "tell", "me", "where", "the", "restroom", "is?"],
+            hint: "В США вежливое название туалета в кафе и ТЦ — «restroom»."
+        },
+        {
+            ru: "Я здесь в отпуске на пару недель.",
+            words: ["I'm", "here", "on", "vacation", "for", "a", "couple", "weeks"],
+            hint: "Отпуск по-американски — «vacation» (не «holiday»)."
+        },
+        {
+            ru: "Сколько это стоит?",
+            words: ["How", "much", "does", "this", "cost?"],
+            hint: "Базовый вопрос для любого магазина или рынка."
+        }
+    ];
+
+    const dialogs = [
+        {
+            context: "Ситуация 1: В кофейне в Нью-Йорке",
+            q: "Hey there! What can I get started for you today?",
+            options: [
+                { text: "Hey! Can I get a medium Americano to go, please?", correct: true, reply: "Идеально! Естественно и вежливо." },
+                { text: "I want that you give me one coffee.", correct: false, reply: "Звучит слишком прямолинейно и не по-американски. Лучше использовать «Can I get...»." },
+                { text: "Good morning, sir. Bring me a coffee.", correct: false, reply: "Слишком официально, в американских кофейнях так не общаются." }
+            ]
+        },
+        {
+            context: "Ситуация 2: Новый знакомый спрашивает о впечатлениях",
+            q: "So, how do you like the city so far?",
+            options: [
+                { text: "I like it very much, thank you very much.", correct: false, reply: "Грамматически понятно, но звучит как перевод из учебника." },
+                { text: "I love it! The vibe here is super cool.", correct: true, reply: "Супер! Слово «vibe» (атмосфера) и «super cool» звучат как речь носителя." },
+                { text: "Yes, I am liking this city.", correct: false, reply: "Носители так не говорят. Лучше «I love it!»." }
+            ]
+        },
+        {
+            context: "Ситуация 3: В магазине одежды",
+            q: "Let me know if you need a different size, okay?",
+            options: [
+                { text: "Will do, thanks! I'm just browsing right now.", correct: true, reply: "Отлично! «I'm just browsing» означает «Я просто смотрю» — лучшая фраза для магазинов." },
+                { text: "No, I don't need nothing.", correct: false, reply: "Ошибка с двойным отрицанием. Проще сказать «I'm good, thanks!»." },
+                { text: "I am only looking with my eyes.", correct: false, reply: "Дословный перевод с русского. Используй «I'm just browsing»." }
+            ]
+        }
+    ];
+
+    let cardIdx = 0;
+    let builderIdx = 0;
+    let dialogIdx = 0;
+    let currentBuilderAnswer = [];
+    let currentBuilderBank = [];
+
+    // ПЕРЕМЕННЫЕ ТАЙМЕРА (30 МИНУТ = 1800 СЕКУНД)
+    const SESSION_SECONDS = 30 * 60;
+    let remainingSeconds = SESSION_SECONDS;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startSession() {
+        document.getElementById('sessionCompleteBanner').style.display = 'none';
+        document.getElementById('homeScreen').classList.remove('active');
+        document.getElementById('trainingScreen').classList.add('active');
+
+        remainingSeconds = SESSION_SECONDS;
+        document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+
+        renderCard();
+        initBuilder();
+        renderDialog();
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            remainingSeconds--;
+            document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+
+            if (remainingSeconds <= 0) {
+                endSession(true);
+            }
+        }, 1000);
+    }
+
+    function endSession(autoCompleted) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+        }
+        remainingSeconds = SESSION_SECONDS;
+        document.getElementById('timerDisplay').textContent = formatTime(remainingSeconds);
+
+        document.getElementById('trainingScreen').classList.remove('active');
+        document.getElementById('homeScreen').classList.add('active');
+
+        if (autoCompleted) {
+            document.getElementById('sessionCompleteBanner').style.display = 'block';
+        }
+    }
+
+    function switchTab(index) {
+        const tabs = document.querySelectorAll('.tab-btn');
+        const contents = document.querySelectorAll('.tab-content');
+        tabs.forEach((t, i) => t.classList.toggle('active', i === index));
+        contents.forEach((c, i) => c.style.display = i === index ? 'block' : 'none');
+    }
+
+    // ОЗВУЧКА С АМЕРИКАНСКИМ АКЦЕНТОМ (en-US)
+    function speakText(text) {
+        if (!('speechSynthesis' in window)) {
+            alert("Ваш браузер не поддерживает голосовое воспроизведение.");
+            return;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.92;
+
+        const voices = window.speechSynthesis.getVoices();
+        const usVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural')))
+                     || voices.find(v => v.lang === 'en-US');
+        if (usVoice) utterance.voice = usVoice;
+
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ЭТАП 1: КАРТОЧКИ
+    function renderCard() {
+        const c = cards[cardIdx];
+        document.getElementById('cardCategory').textContent = c.cat;
+        document.getElementById('cardEn').textContent = c.en;
+        document.getElementById('cardPron').textContent = c.pron;
+        document.getElementById('cardRu').textContent = c.ru;
+        document.getElementById('cardTip').textContent = "💡 " + c.tip;
+        document.getElementById('cardCounter').textContent = `${cardIdx + 1} из ${cards.length}`;
+    }
+
+    function speakCurrentCard() {
+        speakText(cards[cardIdx].en);
+    }
+
+    function nextCard() {
+        cardIdx = (cardIdx + 1) % cards.length;
+        renderCard();
+    }
+
+    function prevCard() {
+        cardIdx = (cardIdx - 1 + cards.length) % cards.length;
+        renderCard();
+    }
+
+    // ЭТАП 2: КОНСТРУКТОР
+    function initBuilder() {
+        const item = builders[builderIdx];
+        document.getElementById('builderPrompt').textContent = item.ru;
+        document.getElementById('builderFeedback').textContent = "";
+        currentBuilderAnswer = [];
+        currentBuilderBank = [...item.words].sort(() => Math.random() - 0.5);
+        renderBuilder();
+    }
+
+    function renderBuilder() {
+        const ansBox = document.getElementById('answerBox');
+        const bankBox = document.getElementById('wordBank');
+        ansBox.innerHTML = "";
+        bankBox.innerHTML = "";
+
+        currentBuilderAnswer.forEach((word, idx) => {
+            const chip = document.createElement('div');
+            chip.className = 'word-chip';
+            chip.textContent = word;
+            chip.onclick = () => {
+                currentBuilderAnswer.splice(idx, 1);
+                currentBuilderBank.push(word);
+                renderBuilder();
+            };
+            ansBox.appendChild(chip);
+        });
+
+        currentBuilderBank.forEach((word, idx) => {
+            const chip = document.createElement('div');
+            chip.className = 'word-chip';
+            chip.textContent = word;
+            chip.onclick = () => {
+                currentBuilderBank.splice(idx, 1);
+                currentBuilderAnswer.push(word);
+                renderBuilder();
+            };
+            bankBox.appendChild(chip);
+        });
+    }
+
+    function checkBuilder() {
+        const item = builders[builderIdx];
+        const fb = document.getElementById('builderFeedback');
+        const userStr = currentBuilderAnswer.join(' ');
+        const correctStr = item.words.join(' ');
+
+        if (userStr === correctStr) {
+            fb.className = 'feedback ok';
+            fb.textContent = `✅ Верно! ${item.hint}`;
+            speakText(correctStr);
+        } else {
+            fb.className = 'feedback err';
+            fb.textContent = `❌ Попробуй переставить слова. Подсказка: фраза начинается с «${item.words[0]}».`;
+        }
+    }
+
+    function nextBuilder() {
+        builderIdx = (builderIdx + 1) % builders.length;
+        initBuilder();
+    }
+
+    // ЭТАП 3: ДИАЛОГИ
+    function renderDialog() {
+        const d = dialogs[dialogIdx];
+        document.getElementById('dialogContext').textContent = d.context;
+        document.getElementById('dialogQuestion').textContent = d.q;
+        document.getElementById('dialogFeedback').textContent = "";
+
+        const optContainer = document.getElementById('dialogOptions');
+        optContainer.innerHTML = "";
+
+        d.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.textContent = opt.text;
+            btn.onclick = () => {
+                const fb = document.getElementById('dialogFeedback');
+                if (opt.correct) {
+                    fb.className = 'feedback ok';
+                    fb.textContent = "✅ " + opt.reply;
+                    speakText(opt.text);
+                } else {
+                    fb.className = 'feedback err';
+                    fb.textContent = "❌ " + opt.reply;
+                }
+            };
+            optContainer.appendChild(btn);
+        });
+    }
+
+    function nextDialog() {
+        dialogIdx = (dialogIdx + 1) % dialogs.length;
+        renderDialog();
+    }
+
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = () => {};
+    }
+</script>
+
+</body>
+</html>
